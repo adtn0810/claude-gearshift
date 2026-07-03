@@ -1,0 +1,714 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   GEARSHIFT — global styles. Every color/font/texture comes from --gs-*
+   variables written by ThemeProvider. Fallbacks below match porsche-sport
+   so the first paint (before the provider runs) is never unstyled white.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --gs-background: #08080a;
+  --gs-surface: #101115;
+  --gs-bezel: #9aa0a8;
+  --gs-accent: #d5001c;
+  --gs-accent-soft: rgba(213, 0, 28, 0.35);
+  --gs-danger: #ff2b36;
+  --gs-text-primary: #f2f3f5;
+  --gs-text-secondary: #8d939c;
+  --gs-gauge-face: #101116;
+  --gs-gauge-tick: #e9ebef;
+  --gs-gauge-numeral: #f4f5f7;
+  --gs-needle: #d5001c;
+  --gs-redline: #d5001c;
+  --gs-lcd-text: #ffb42a;
+  --gs-lcd-bg: #0b0804;
+  --gs-knob-base: #1c1613;
+  --gs-knob-stitch: #d5001c;
+  --gs-gate-plate: #34373d;
+  --gs-gate-slot: #08090b;
+  --gs-font-display: 'Bahnschrift', 'Segoe UI', sans-serif;
+  --gs-font-numeric: 'Bahnschrift', 'Segoe UI', sans-serif;
+  --gs-font-mono: 'Cascadia Mono', Consolas, 'Courier New', monospace;
+  --gs-font-body: 'Segoe UI', sans-serif;
+  --gs-tex-background: none;
+  --gs-tex-gate-plate: none;
+  --gs-tex-knob: none;
+}
+
+/* ── Reset & chrome ────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--gs-font-body);
+  background-color: var(--gs-background);
+  background-image: var(--gs-tex-background);
+  color: var(--gs-text-primary);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  cursor: default;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Styled focus — never the default blue ring */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--gs-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Themed scrollbars everywhere (incl. xterm viewport) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--gs-bezel) 45%, transparent);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--gs-bezel) 70%, transparent);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ── App frame ─────────────────────────────────────────────────────────── */
+
+.app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px 16px;
+  gap: 12px;
+}
+
+/* Header strip */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--gs-bezel) 22%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--gs-surface) 82%, transparent);
+}
+
+.brand {
+  min-width: 0;
+}
+
+.wordmark {
+  font-family: var(--gs-font-display);
+  font-stretch: 87.5%;
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: 0.42em;
+  line-height: 1.1;
+  color: var(--gs-text-primary);
+}
+
+.wordmark-cjk {
+  margin-left: 12px;
+  letter-spacing: 0.2em;
+  color: var(--gs-accent);
+  font-size: 19px;
+}
+
+.tagline {
+  margin-top: 2px;
+  font-family: var(--gs-font-display);
+  font-stretch: 87.5%;
+  font-size: 10px;
+  letter-spacing: 0.34em;
+  color: var(--gs-text-secondary);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+/* Drive-mode pills */
+.mode-pills {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gs-bezel) 25%, transparent);
+  background: color-mix(in srgb, var(--gs-background) 65%, transparent);
+}
+
+.pill {
+  font-family: var(--gs-font-display);
+  font-stretch: 87.5%;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  padding: 5px 13px;
+  border-radius: 999px;
+  color: var(--gs-text-secondary);
+  transition: color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.pill:hover {
+  color: var(--gs-text-primary);
+}
+
+.pill.active {
+  color: var(--gs-text-primary);
+  background: color-mix(in srgb, var(--gs-accent) 24%, transparent);
+  box-shadow:
+    inset 0 0 0 1px var(--gs-accent),
+    0 0 10px var(--gs-accent-soft);
+}
+
+/* Status bar */
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--gs-bezel) 25%, transparent);
+  background: color-mix(in srgb, var(--gs-background) 70%, transparent);
+}
+
+.status-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 44px;
+}
+
+.status-label {
+  font-family: var(--gs-font-display);
+  font-stretch: 87.5%;
+  font-size: 8.5px;
+  letter-spacing: 0.28em;
+  color: var(--gs-text-secondary);
+}
+
+.status-value {
+  font-family: var(--gs-font-numeric);
+  font-stretch: 87.5%;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--gs-text-primary);
+  white-space: nowrap;
+}
+
+.status-gear {
+  color: var(--gs-accent);
+  font-size: 16px;
+}
+
+.status-value.danger {
+  color: var(--gs-danger);
+  animation: gs-pulse 1s ease-in-out infinite;
+}
+
+.status-sep {
+  width: 1px;
+  align-self: stretch;
+  background: color-mix(in srgb, var(--gs-bezel) 30%, transparent);
+}
+
+/* ── Main row: cluster + shifter console ───────────────────────────────── */
+
+.app-main {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 55% 1fr;
+  gap: 14px;
+  min-height: 0;
+}
+
+.cluster-pane,
+.console-pane {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--gs-bezel) 16%, transparent);
+  background: color-mix(in srgb, var(--gs-surface) 55%, transparent);
+  min-width: 0;
+}
+
+/* ── Tachometer ────────────────────────────────────────────────────────── */
+
+.tach-wrap {
+  position: relative;
+  width: clamp(300px, 46vh, 440px);
+}
+
+.tach {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tach-numeral {
+  font-family: var(--gs-font-numeric);
+  font-stretch: 75%;
+  font-weight: 600;
+  font-size: 25px;
+  fill: var(--gs-gauge-numeral);
+}
+
+.tach-numeral.red {
+  fill: var(--gs-redline);
+}
+
+.tach-hub-text {
+  font-family: var(--gs-font-display);
+  font-stretch: 75%;
+  font-size: 5px;
+  letter-spacing: 0.22em;
+  fill: var(--gs-text-secondary);
+  opacity: 0.85;
+}
+
+/* LIMIT tell-tale */
+.tach-telltale rect {
+  fill: none;
+  stroke: var(--gs-danger);
+  stroke-width: 1;
+  opacity: 0.16;
+}
+
+.tach-telltale text {
+  font-family: var(--gs-font-display);
+  font-stretch: 75%;
+  font-size: 10.5px;
+  letter-spacing: 0.3em;
+  fill: var(--gs-danger);
+  opacity: 0.16;
+}
+
+.tach-telltale.active rect,
+.tach-telltale.active text {
+  opacity: 1;
+  animation: gs-telltale 0.9s ease-in-out infinite;
+}
+
+.tach-telltale.active rect {
+  fill: color-mix(in srgb, var(--gs-danger) 18%, transparent);
+  filter: drop-shadow(0 0 6px var(--gs-danger));
+}
+
+/* LCD */
+.lcd-line-pct,
+.lcd-tokens,
+.lcd-model {
+  font-family: var(--gs-font-mono);
+  fill: var(--gs-lcd-text);
+}
+
+.lcd-pct {
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.lcd-pct-unit {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+
+.lcd-tokens {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  opacity: 0.92;
+}
+
+.lcd-model {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  opacity: 0.7;
+}
+
+/* Mini sub-readouts flanking the dial's cut-off bottom corners */
+.tach-minis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.mini-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 7px 12px 6px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--gs-bezel) 28%, transparent);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 45%),
+    color-mix(in srgb, var(--gs-lcd-bg) 88%, transparent);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.mini-label {
+  font-family: var(--gs-font-display);
+  font-stretch: 75%;
+  font-size: 8px;
+  letter-spacing: 0.24em;
+  color: var(--gs-text-secondary);
+}
+
+.mini-value {
+  font-family: var(--gs-font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--gs-lcd-text);
+}
+
+.mini-unit {
+  font-family: var(--gs-font-display);
+  font-stretch: 75%;
+  font-size: 7.5px;
+  letter-spacing: 0.3em;
+  color: var(--gs-text-secondary);
+}
+
+/* ── Gear shifter console ──────────────────────────────────────────────── */
+
+.shifter-console {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.gate-plate {
+  position: relative;
+  border-radius: 18px;
+  background-color: var(--gs-gate-plate);
+  background-image: var(--gs-tex-gate-plate);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.gate-plate.shake {
+  animation: gs-shake 160ms linear;
+}
+
+/* Hex screws */
+.screw {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.5), transparent 45%),
+    radial-gradient(circle at 65% 75%, rgba(0, 0, 0, 0.6), transparent 60%),
+    radial-gradient(circle, color-mix(in srgb, var(--gs-bezel) 80%, #666) 0%, #2c2e32 90%);
+  box-shadow:
+    inset 0 0 3px rgba(0, 0, 0, 0.8),
+    0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.screw::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  background: linear-gradient(150deg, rgba(0, 0, 0, 0.65), rgba(255, 255, 255, 0.12));
+}
+
+.screw.tl { top: 10px; left: 10px; transform: rotate(12deg); }
+.screw.tr { top: 10px; right: 10px; transform: rotate(-31deg); }
+.screw.bl { bottom: 10px; left: 10px; transform: rotate(47deg); }
+.screw.br { bottom: 10px; right: 10px; transform: rotate(-8deg); }
+
+/* Gate slots — dark machined channels */
+.gate-slot {
+  position: absolute;
+  border-radius: 13px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 30%),
+    var(--gs-gate-slot);
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.85),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.10),
+    0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Engraved labels */
+.gear-label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0px;
+  pointer-events: none;
+  transition: color 200ms ease;
+}
+
+.gear-label.top { transform: translate(-50%, -100%); }
+.gear-label.bottom { transform: translate(-50%, 0); }
+
+.gear-num {
+  font-family: var(--gs-font-numeric);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.05;
+  color: color-mix(in srgb, var(--gs-text-primary) 55%, transparent);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.10),
+    0 -1px 1px rgba(0, 0, 0, 0.65);
+}
+
+.gear-model {
+  font-family: var(--gs-font-display);
+  font-stretch: 75%;
+  font-size: 7.5px;
+  letter-spacing: 0.22em;
+  color: color-mix(in srgb, var(--gs-text-secondary) 80%, transparent);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.gear-label.active .gear-num {
+  color: var(--gs-accent);
+  text-shadow: 0 0 9px var(--gs-accent-soft);
+}
+
+.gear-label.active .gear-model {
+  color: var(--gs-accent);
+}
+
+/* Edge-lit latch ring around the engaged slot end */
+.slot-latch {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--gs-accent);
+  box-shadow:
+    0 0 14px var(--gs-accent-soft),
+    inset 0 0 10px var(--gs-accent-soft);
+  pointer-events: none;
+  animation: gs-latch-in 260ms cubic-bezier(0.2, 1.6, 0.3, 1);
+}
+
+/* Invisible click-to-shift targets */
+.gear-target {
+  position: absolute;
+  width: 60px;
+  height: 64px;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gear-target:hover {
+  background: color-mix(in srgb, var(--gs-accent) 7%, transparent);
+}
+
+/* The knob */
+.knob {
+  position: absolute;
+  border-radius: 50%;
+  background-color: var(--gs-knob-base);
+  background-image: var(--gs-tex-knob);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.65),
+    0 2px 5px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14);
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  z-index: 3;
+}
+
+.knob.dragging {
+  cursor: grabbing;
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.7),
+    0 3px 7px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+
+.knob-noise,
+.knob-stitch {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.knob-cap {
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.28), transparent 48%),
+    radial-gradient(circle at 50% 60%, rgba(0, 0, 0, 0.5), transparent 75%),
+    linear-gradient(165deg, #26282d, #0d0e11);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+.knob-dot {
+  fill: rgba(255, 255, 255, 0.35);
+}
+
+.knob-dot.active {
+  fill: var(--gs-accent);
+  filter: drop-shadow(0 0 3px var(--gs-accent));
+}
+
+.shifter-plaque {
+  font-family: var(--gs-font-display);
+  font-stretch: 75%;
+  font-size: 8.5px;
+  letter-spacing: 0.34em;
+  color: var(--gs-text-secondary);
+  opacity: 0.75;
+}
+
+/* ── Infotainment terminal ─────────────────────────────────────────────── */
+
+.infotainment {
+  flex: 1 1 0;
+  min-height: 140px;
+  display: flex;
+}
+
+.terminal-bezel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--gs-bezel) 30%, transparent);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 18%),
+    color-mix(in srgb, var(--gs-surface) 90%, black);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.bezel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--gs-bezel) 22%, transparent);
+}
+
+.power-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gs-accent);
+  box-shadow: 0 0 7px var(--gs-accent);
+  animation: gs-led 3.2s ease-in-out infinite;
+}
+
+.bezel-label {
+  font-family: var(--gs-font-display);
+  font-stretch: 75%;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  color: var(--gs-text-secondary);
+}
+
+.bezel-sub {
+  margin-left: auto;
+  font-family: var(--gs-font-display);
+  font-stretch: 75%;
+  font-size: 8.5px;
+  letter-spacing: 0.28em;
+  color: color-mix(in srgb, var(--gs-text-secondary) 65%, transparent);
+}
+
+.terminal-host {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 4px 8px 12px;
+  user-select: text;
+  cursor: text;
+}
+
+.terminal-host .xterm {
+  height: 100%;
+}
+
+/* ── Animations ────────────────────────────────────────────────────────── */
+
+@keyframes gs-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes gs-telltale {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes gs-led {
+  0%, 92%, 100% { opacity: 1; }
+  96% { opacity: 0.5; }
+}
+
+@keyframes gs-shake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(2px, -1px); }
+  50% { transform: translate(-2px, 1px); }
+  75% { transform: translate(1px, 2px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes gs-latch-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}

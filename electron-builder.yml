@@ -1,0 +1,14 @@
+appId: com.adrian.gearshift
+productName: Gearshift
+directories:
+  output: release
+files:
+  - out/**/*
+  - package.json
+asarUnpack:
+  - node_modules/@homebridge/node-pty-prebuilt-multiarch/**
+win:
+  target: nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
